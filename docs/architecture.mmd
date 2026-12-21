@@ -1,0 +1,10 @@
+flowchart LR
+    User["Employee Browser"] -->|"TB-1: Untrusted Prompt"| UI["Streamlit Security Console\n(Auth + Output Stream Buffer)"]
+    UI -->|"TB-2: InvokeHarness\n(No model/tool overrides)"| Harness["AgentCore Harness\nNorthstarAssist (Claude Haiku 4.5)\nMemory: Disabled"]
+    Harness -->|"TB-3: Guardrail Mandatory\nIAM Deny if Missing"| Guardrail["Bedrock Guardrail v1\nPrompt Attack · 4 Denied Topics\nPII + Regex · Grounding"]
+    Harness -->|"TB-4: AWS_IAM MCP"| Gateway["AgentCore Gateway\nnorthstar-assist-gateway\nTool: Retrieve Only"]
+    Gateway -->|"Scoped KB ARN Only"| KB["Managed Knowledge Base\nnorthstar-assist-kb\nTitan Text Embeddings V2"]
+    KB -->|"TB-5: Retrieved Chunks\n(Unscreened by Input Guardrail)"| Harness
+    S3["Amazon S3 Bucket\n30 Northstar Docs\nVersioning + Public Block"] -->|"TB-6: Sync (15% Deletion Guard)"| KB
+    Harness -.->|"ConverseStream + Guardrail Trace"| CW["CloudWatch Logs & 3 Alarms\n/aws/bedrock/northstar-assist/invocations"]
+    CW -.->|"Live / Archived Telemetry"| UI

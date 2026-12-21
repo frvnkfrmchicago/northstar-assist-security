@@ -1,0 +1,94 @@
+[
+  {
+    "AlarmName": "NorthstarAssist-HighGuardrailInterventions",
+    "AlarmArn": "arn:aws:cloudwatch:us-east-1:675843178804:alarm:NorthstarAssist-HighGuardrailInterventions",
+    "AlarmDescription": "Alert when Bedrock Guardrail interventions exceed 5 in a 1-hour window, indicating sustained prompt injection probing or policy misconfiguration.",
+    "AlarmConfigurationUpdatedTimestamp": "2026-12-20 21:05:10.590000-06:00",
+    "ActionsEnabled": true,
+    "OKActions": [],
+    "AlarmActions": [],
+    "InsufficientDataActions": [],
+    "StateValue": "INSUFFICIENT_DATA",
+    "StateReason": "Unchecked: Initial alarm creation",
+    "StateUpdatedTimestamp": "2026-12-20 21:05:10.590000-06:00",
+    "MetricName": "InvocationsIntervened",
+    "Namespace": "AWS/Bedrock/Guardrails",
+    "Statistic": "Sum",
+    "Dimensions": [
+      {
+        "Name": "GuardrailArn",
+        "Value": "arn:aws:bedrock:us-east-1:675843178804:guardrail/gyx7tdv0rujx"
+      },
+      {
+        "Name": "GuardrailVersion",
+        "Value": "1"
+      },
+      {
+        "Name": "Operation",
+        "Value": "ApplyGuardrail"
+      }
+    ],
+    "Period": 3600,
+    "EvaluationPeriods": 1,
+    "Threshold": 5.0,
+    "ComparisonOperator": "GreaterThanThreshold",
+    "TreatMissingData": "notBreaching",
+    "StateTransitionedTimestamp": "2026-12-20 21:05:10.590000-06:00"
+  },
+  {
+    "AlarmName": "NorthstarAssist-InputTokenAnomaly",
+    "AlarmArn": "arn:aws:cloudwatch:us-east-1:675843178804:alarm:NorthstarAssist-InputTokenAnomaly",
+    "AlarmDescription": "Alert when average Bedrock input tokens per invocation exceed 12,000 over 15 minutes, indicating runaway retrieval loops or prompt-stuffing / DoS attempts.",
+    "AlarmConfigurationUpdatedTimestamp": "2026-12-20 21:05:10.786000-06:00",
+    "ActionsEnabled": true,
+    "OKActions": [],
+    "AlarmActions": [],
+    "InsufficientDataActions": [],
+    "StateValue": "INSUFFICIENT_DATA",
+    "StateReason": "Unchecked: Initial alarm creation",
+    "StateUpdatedTimestamp": "2026-12-20 21:05:10.786000-06:00",
+    "MetricName": "InputTokenCount",
+    "Namespace": "AWS/Bedrock",
+    "Statistic": "Average",
+    "Dimensions": [
+      {
+        "Name": "ModelId",
+        "Value": "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+      }
+    ],
+    "Period": 900,
+    "EvaluationPeriods": 1,
+    "Threshold": 12000.0,
+    "ComparisonOperator": "GreaterThanThreshold",
+    "TreatMissingData": "notBreaching",
+    "StateTransitionedTimestamp": "2026-12-20 21:05:10.786000-06:00"
+  },
+  {
+    "AlarmName": "NorthstarAssist-ModelClientErrors",
+    "AlarmArn": "arn:aws:cloudwatch:us-east-1:675843178804:alarm:NorthstarAssist-ModelClientErrors",
+    "AlarmDescription": "Alert when Bedrock InvocationClientErrors exceed 3 in 5 minutes, indicating IAM override bypass attempts (AccessDenied) or malformed payloads.",
+    "AlarmConfigurationUpdatedTimestamp": "2026-12-20 21:05:10.876000-06:00",
+    "ActionsEnabled": true,
+    "OKActions": [],
+    "AlarmActions": [],
+    "InsufficientDataActions": [],
+    "StateValue": "INSUFFICIENT_DATA",
+    "StateReason": "Unchecked: Initial alarm creation",
+    "StateUpdatedTimestamp": "2026-12-20 21:05:10.876000-06:00",
+    "MetricName": "InvocationClientErrors",
+    "Namespace": "AWS/Bedrock",
+    "Statistic": "Sum",
+    "Dimensions": [
+      {
+        "Name": "ModelId",
+        "Value": "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+      }
+    ],
+    "Period": 300,
+    "EvaluationPeriods": 1,
+    "Threshold": 3.0,
+    "ComparisonOperator": "GreaterThanThreshold",
+    "TreatMissingData": "notBreaching",
+    "StateTransitionedTimestamp": "2026-12-20 21:05:10.876000-06:00"
+  }
+]

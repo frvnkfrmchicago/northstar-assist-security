@@ -1,0 +1,41 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "GatewayControlRead",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetGateway",
+        "bedrock-agentcore:GetConfigurationBundleVersion",
+        "bedrock-agentcore:GetWorkloadAccessToken"
+      ],
+      "Resource": "arn:aws:bedrock-agentcore:us-east-1:675843178804:*"
+    },
+    {
+      "Sid": "KnowledgeBaseRetrieveAndUnusedAgenticOps",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetKnowledgeBase",
+        "bedrock:Retrieve",
+        "bedrock:AgenticRetrieveStream",
+        "bedrock:Rerank"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "OverlyBroadModelAndGuardrailDefaults",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream",
+        "bedrock:GetInferenceProfile",
+        "bedrock:ApplyGuardrail"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:*::foundation-model/*",
+        "arn:aws:bedrock:us-east-1:675843178804:*",
+        "arn:aws:bedrock:us-east-1:675843178804:guardrail/*"
+      ]
+    }
+  ]
+}

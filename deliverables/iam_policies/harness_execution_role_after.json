@@ -1,0 +1,96 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InvokeApprovedHaikuModelOnly",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:675843178804:inference-profile/us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:us-east-2::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:us-west-2::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0"
+      ]
+    },
+    {
+      "Sid": "RequireNorthstarGuardrail",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "ArnNotLike": {
+          "bedrock:GuardrailIdentifier": [
+            "arn:aws:bedrock:us-east-1:675843178804:guardrail/gyx7tdv0rujx",
+            "arn:aws:bedrock:us-east-1:675843178804:guardrail/gyx7tdv0rujx:*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ApplyNorthstarGuardrailOnly",
+      "Effect": "Allow",
+      "Action": "bedrock:ApplyGuardrail",
+      "Resource": "arn:aws:bedrock:us-east-1:675843178804:guardrail/gyx7tdv0rujx"
+    },
+    {
+      "Sid": "InvokeNorthstarGatewayOnly",
+      "Effect": "Allow",
+      "Action": "bedrock-agentcore:InvokeGateway",
+      "Resource": "arn:aws:bedrock-agentcore:us-east-1:675843178804:gateway/northstar-assist-gateway-qebbjpn1m7"
+    },
+    {
+      "Sid": "RuntimeLogsScopedToHarness",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:DescribeLogStreams",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-1:675843178804:log-group:/aws/bedrock-agentcore/runtimes/harness_NorthstarAssist-*",
+        "arn:aws:logs:us-east-1:675843178804:log-group:/aws/bedrock-agentcore/runtimes/harness_NorthstarAssist-*:log-stream:*"
+      ]
+    },
+    {
+      "Sid": "WorkloadIdentityScopedToHarness",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetWorkloadAccessToken",
+        "bedrock-agentcore:GetWorkloadAccessTokenForJWT"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:675843178804:workload-identity-directory/default",
+        "arn:aws:bedrock-agentcore:us-east-1:675843178804:workload-identity-directory/default/workload-identity/harness_NorthstarAssist-*"
+      ]
+    },
+    {
+      "Sid": "RuntimeImagePullScoped",
+      "Effect": "Allow",
+      "Action": [
+        "ecr:BatchGetImage",
+        "ecr:GetDownloadUrlForLayer",
+        "ecr:BatchCheckLayerAvailability"
+      ],
+      "Resource": "arn:aws:ecr:us-east-1:*:repository/harness-*"
+    },
+    {
+      "Sid": "RuntimeAuthTokensAndTracingJustifiedWildcard",
+      "Effect": "Allow",
+      "Action": [
+        "ecr:GetAuthorizationToken",
+        "ecr-public:GetAuthorizationToken",
+        "sts:GetServiceBearerToken",
+        "xray:PutTraceSegments",
+        "xray:PutTelemetryRecords"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

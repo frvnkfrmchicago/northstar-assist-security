@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOwnGatewayOnly",
+      "Effect": "Allow",
+      "Action": "bedrock-agentcore:GetGateway",
+      "Resource": "arn:aws:bedrock-agentcore:us-east-1:675843178804:gateway/northstar-assist-gateway-qebbjpn1m7"
+    },
+    {
+      "Sid": "ReadConfigBundle",
+      "Effect": "Allow",
+      "Action": "bedrock-agentcore:GetConfigurationBundleVersion",
+      "Resource": "arn:aws:bedrock-agentcore:us-east-1:675843178804:configuration-bundle/*"
+    },
+    {
+      "Sid": "RetrieveFromNorthstarKBOnly",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetKnowledgeBase",
+        "bedrock:Retrieve"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1:675843178804:knowledge-base/LMODSYX3QA"
+    }
+  ]
+}

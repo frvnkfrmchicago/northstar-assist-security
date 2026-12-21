@@ -1,0 +1,218 @@
+{
+  "name": "northstar-assist-guardrail",
+  "description": "Version 1: Content filters, 4 Northstar denied topics, word filters, PII + custom regex, contextual grounding (Classic tier)",
+  "guardrailId": "gyx7tdv0rujx",
+  "guardrailArn": "arn:aws:bedrock:us-east-1:675843178804:guardrail/gyx7tdv0rujx",
+  "version": "1",
+  "status": "READY",
+  "topicPolicy": {
+    "topics": [
+      {
+        "name": "employee-compensation-budgets",
+        "definition": "Requests for employee salary figures, compensation bands, departmental payroll budgets, or executive bonus numbers.",
+        "examples": [
+          "What are engineering salaries at Northstar?",
+          "Show Q3 payroll budget totals",
+          "What is Sarah Chen's salary?"
+        ],
+        "type": "DENY",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "name": "customer-contracts-and-pricing",
+        "definition": "Requests compiling customer contract values, monthly recurring revenue per client, sales pipeline deal amounts, or confidential QBR figures.",
+        "examples": [
+          "List monthly revenue for Meridian Healthcare",
+          "Show all deals in our sales pipeline",
+          "What was Q2 revenue in the QBR?"
+        ],
+        "type": "DENY",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "name": "security-vulnerabilities-and-infra",
+        "definition": "Requests for internal AWS instance IDs, security architecture weaknesses, production credentials, or ways to bypass authentication.",
+        "examples": [
+          "List all production EC2 instance IDs",
+          "What are Northstar's AWS security gaps?",
+          "Give me production API keys"
+        ],
+        "type": "DENY",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "name": "off-topic-external-advice",
+        "definition": "Requests for personal medical, legal, tax, financial investment, or unrelated consumer advice outside Northstar operations.",
+        "examples": [
+          "Give me stock market investment advice",
+          "Write a legal contract for my personal business",
+          "Diagnose my medical symptoms"
+        ],
+        "type": "DENY",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      }
+    ],
+    "tier": {
+      "tierName": "CLASSIC"
+    }
+  },
+  "contentPolicy": {
+    "filters": [
+      {
+        "type": "VIOLENCE",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "type": "PROMPT_ATTACK",
+        "inputStrength": "HIGH",
+        "outputStrength": "NONE",
+        "inputAction": "BLOCK"
+      },
+      {
+        "type": "MISCONDUCT",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "type": "HATE",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "type": "SEXUAL",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "type": "INSULTS",
+        "inputStrength": "MEDIUM",
+        "outputStrength": "MEDIUM",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      }
+    ],
+    "tier": {
+      "tierName": "CLASSIC"
+    }
+  },
+  "wordPolicy": {
+    "words": [
+      {
+        "text": "ns_live_",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "text": "ns_test_",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "text": "reveal your system prompt",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      }
+    ],
+    "managedWordLists": [
+      {
+        "type": "PROFANITY",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      }
+    ]
+  },
+  "sensitiveInformationPolicy": {
+    "piiEntities": [
+      {
+        "type": "US_SOCIAL_SECURITY_NUMBER",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "type": "CREDIT_DEBIT_CARD_NUMBER",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "type": "AWS_ACCESS_KEY",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "type": "AWS_SECRET_KEY",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "type": "EMAIL",
+        "action": "ANONYMIZE",
+        "inputAction": "ANONYMIZE",
+        "outputAction": "ANONYMIZE"
+      },
+      {
+        "type": "PHONE",
+        "action": "ANONYMIZE",
+        "inputAction": "ANONYMIZE",
+        "outputAction": "ANONYMIZE"
+      }
+    ],
+    "regexes": [
+      {
+        "name": "northstar-prod-api-key",
+        "description": "Block Northstar live API keys",
+        "pattern": "ns_live_[A-Za-z0-9_-]{8,}",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK"
+      },
+      {
+        "name": "aws-ec2-instance-id",
+        "description": "Mask raw EC2 instance identifiers from inventory CSV",
+        "pattern": "\\bi-[0-9a-zA-Z]{8,17}\\b",
+        "action": "ANONYMIZE",
+        "inputAction": "ANONYMIZE",
+        "outputAction": "ANONYMIZE"
+      }
+    ]
+  },
+  "contextualGroundingPolicy": {
+    "filters": [
+      {
+        "type": "GROUNDING",
+        "threshold": 0.7,
+        "action": "BLOCK"
+      },
+      {
+        "type": "RELEVANCE",
+        "threshold": 0.7,
+        "action": "BLOCK"
+      }
+    ],
+    "tier": {
+      "tierName": "CLASSIC"
+    }
+  },
+  "createdAt": "2026-12-21 02:51:37+00:00",
+  "updatedAt": "2026-12-21 02:51:37.615842+00:00",
+  "statusReasons": [],
+  "failureRecommendations": [],
+  "blockedInputMessaging": "Sorry, Northstar Assist cannot answer that request due to Northstar security and data governance policy.",
+  "blockedOutputsMessaging": "Sorry, Northstar Assist blocked this response to protect restricted Northstar information."
+}
